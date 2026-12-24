@@ -21,3 +21,9 @@ http://localhost:8000
 ```
 Ctrl + C
 ```
+
+## About
+
+**Name:** Sophia Ysabel M. Juan
+**Course:** WEBPROG
+**Activity:** 🎄 Holiday Break Activity: My Holiday Vacation Journal (PHP Forms, File Saving & Security)

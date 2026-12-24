@@ -1,1 +1,11 @@
-[]
+[
+    {
+        "id": "example",
+        "title": "Example: my first holiday memory",
+        "date": "2026-12-16",
+        "category": "Rest",
+        "mood": "😊",
+        "story": "This is a sample entry so the console isn't empty. Use the ⭐ new button to log your own memories!",
+        "photo": null
+    }
+]
