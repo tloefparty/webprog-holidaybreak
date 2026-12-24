@@ -1,11 +1,11 @@
 [
     {
-        "id": "example",
-        "title": "Example: my first holiday memory",
-        "date": "2026-12-16",
-        "category": "Rest",
-        "mood": "😊",
-        "story": "This is a sample entry so the console isn't empty. Use the ⭐ new button to log your own memories!",
-        "photo": null
+        "id": "e1",
+        "title": "Noche Buena with family",
+        "date": "2026-12-24",
+        "category": "Family",
+        "mood": "🥰",
+        "story": "Me and my mom went to glorietta to shop for noche buena. We went to sing karaoke at timezone, ate some pizza and marugame udon! We bought cake, food, and some drinks. We had a great time and I also got to use the Photobooth at Golden Goose Greenebelt. Once we got home, we started preparing for christmas eve. I also greeted my friends and family a merry christmas! 🎁",
+        "photo": "/src/nochebuena.jpg"
     }
 ]

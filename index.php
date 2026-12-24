@@ -1,7 +1,4 @@
 <?php
-// Holiday Break Activity: My Holiday Vacation Journal (PHP Forms, File Saving & Security)
-// Sophia Ysabel M. Juan | WEBPROG
-
 // ---------- Setup ----------
 $dataFile   = __DIR__ . '/journal.json';
 $uploadDir  = __DIR__ . '/uploads/';
@@ -28,6 +25,23 @@ function link_to(array $p): string
     return 'index.php' . ($p ? '?' . http_build_query($p) : '');
 }
 
+function photo_src(?string $photo, string $uploadDir): ?string
+{
+    if (!$photo) {
+        return null;
+    }
+
+    $trimmed = trim($photo);
+    if (str_contains($trimmed, '/')) {
+        $rel  = ltrim($trimmed, '/');
+        $full = __DIR__ . '/' . $rel;
+        return file_exists($full) ? $rel : null;
+    }
+
+    $base = basename($trimmed);
+    return file_exists($uploadDir . $base) ? 'uploads/' . $base : null;
+}
+
 function dpad(?string $href, string $label, string $icon, string $cls = ''): string
 {
     $base = "w-14 h-14 sm:w-16 sm:h-16 flex items-center justify-center text-2xl rounded-md border-2 $cls ";
@@ -44,6 +58,18 @@ function dpad(?string $href, string $label, string $icon, string $cls = ''): str
         $base,
         $icon
     );
+}
+
+// ---------- Profile avatar (auto-detect Notion face in src/) ----------
+$avatarSrc = null;
+$srcDir    = __DIR__ . '/src/';
+if (is_dir($srcDir)) {
+    foreach (scandir($srcDir) as $file) {
+        if (preg_match('/notion.*\.(png|jpe?g|webp|gif)$/i', $file)) {
+            $avatarSrc = 'src/' . $file;
+            break;
+        }
+    }
 }
 
 // ---------- Load entries ----------
@@ -194,10 +220,11 @@ if ($rawView === 'wrap') {
 // Keep the read/search container open if actively searching or filtering
 $showReadPanel = ($q !== '' || $cat !== '' || isset($_GET['read']));
 
-$base = ['q' => $q, 'category' => $cat];
-$cur  = $count ? $list[$i] : null;
-$prev = ($view === 'entry' && $i > 0) ? link_to($base + ['view' => 'entry', 'i' => $i - 1]) : null;
-$next = $count
+$base     = ['q' => $q, 'category' => $cat];
+$cur      = $count ? $list[$i] : null;
+$curPhoto = $cur ? photo_src($cur['photo'] ?? null, $uploadDir) : null;
+$prev     = ($view === 'entry' && $i > 0) ? link_to($base + ['view' => 'entry', 'i' => $i - 1]) : null;
+$next     = $count
     ? ($view === 'home'
         ? link_to($base + ['view' => 'entry', 'i' => 0])
         : ($i < $count - 1 ? link_to($base + ['view' => 'entry', 'i' => $i + 1]) : null))
@@ -275,10 +302,10 @@ include 'header.php';
           <p class="mt-1">✦ <span class="chip px-2 text-xs">#<?= e($cur['category']) ?></span></p>
           <p class="mt-2 break-words whitespace-pre-line max-h-52 overflow-y-auto"><?= e($cur['story']) ?></p>
 
-          <?php if (!empty($cur['photo']) && file_exists($uploadDir . basename($cur['photo']))): ?>
+          <?php if ($curPhoto): ?>
             <div class="mt-3">
               <img
-                src="uploads/<?= e(basename($cur['photo'])) ?>"
+                src="<?= e($curPhoto) ?>"
                 alt="Photo for <?= e($cur['title']) ?>"
                 class="max-w-full max-h-72 w-auto h-auto rounded-lg border-2 border-pink-200 object-contain mx-auto block"
               >
@@ -301,12 +328,16 @@ include 'header.php';
 
       <!-- Side column -->
       <div class="w-24 sm:w-28 flex flex-col items-center gap-3 shrink-0">
-        <div class="panel w-full aspect-square overflow-hidden flex items-center justify-center p-1">
-          <img
-            src="my-notion-face-transparent.png"
-            alt="Sophia's avatar"
-            class="w-full h-full object-contain"
-          >
+        <div class="panel w-full aspect-square overflow-hidden flex items-center justify-center text-5xl bg-white">
+          <?php if ($avatarSrc): ?>
+            <img
+              src="<?= e($avatarSrc) ?>"
+              alt="Notion face avatar"
+              class="w-full h-full object-contain p-1"
+            >
+          <?php else: ?>
+            🎄
+          <?php endif; ?>
         </div>
 
         <div class="panel px-3 py-0.5 text-sm">me 💗</div>
