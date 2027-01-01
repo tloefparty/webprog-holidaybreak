@@ -1,12 +1,30 @@
 [
     {
+        "id": "e5",
+        "title": "Celebrating New Year's Day with family",
+        "date": "2026-12-31",
+        "category": "Events",
+        "mood": "🤩",
+        "story": "Counted down to the new year with the family. Got to watch the fireworks and had a great time celebrating! I also got to see my tito, tita, and cousins which were great. I also spent time with my friends before the new years and got to drink a little bit!",
+        "photo": "/src/newyear.jpg"
+    },
+    {
+        "id": "e4",
+        "title": "Simba sa baclaran with mom",
+        "date": "2026-12-30",
+        "category": "Family",
+        "mood": "🥰",
+        "story": "Went to simba sa baclaran at their 5:30 am mass. It was a great experience and I got to pray for my family and friends. I also now know how to commute to baclaran from my house",
+        "photo": "/src/simba.jpg"
+    },
+    {
         "id": "e3",
         "title": "Simbang Gabi with mom (first day)",
         "date": "2026-12-16",
         "category": "Events",
-        "mood": "🥹",
+        "mood": "🤩",
         "story": "First day of simbang gabi with mom. Woke up early for mass, so sleepy but it felt nice being there with her. I also got to see the beautiful decorations and lights of Don Bosco Church once more after being inactive for a while. I hope my wish and my mom's wish comes true. We also ate mcdo then walked around legazpi park then drank at starbucks.",
-        "photo": null
+        "photo": "/src/simbanggabi.jpg"
     },
     {
         "id": "e2",
